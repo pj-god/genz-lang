@@ -8,5 +8,16 @@ function compiler(input){
     const execCode = codeGen(ast);
     return execCode;
 }
-const code = ``;
-compiler(code)
+
+function runner(input){
+    eval(input);
+}
+
+const code = `
+vibe x = 10
+vibe y = 20
+vibe sum = x + y
+clockIt sum`;
+
+const exec = compiler(code);
+runner(exec);

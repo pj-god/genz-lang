@@ -12,9 +12,9 @@ function lexer(input){
 
         if(/[a-zA-Z]/.test(char)){
             let word = '';
-            while(/[a-zA-Z0-9]/.test(char)){
-                word += char;
-                char = input[++cursor];
+            while(cursor < input.length && /[a-zA-Z0-9]/.test(input[cursor])){
+                word += input[cursor];
+                cursor++;
             }
 
             if(word === 'vibe' || word === 'clockIt'){
@@ -36,9 +36,9 @@ function lexer(input){
 
         if(/[0-9]/.test(char)){
             let num = '';
-            while(/[0-9]/.test(char)){
-                num += char;
-                char = input[++cursor];
+            while(cursor < input.length && /[0-9]/.test(input[cursor])){
+                num += input[cursor];
+                cursor++;
             }
             tokens.push({
                 type : 'number',
