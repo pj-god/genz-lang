@@ -1,4 +1,4 @@
-const KEYWORDS = new Set(['vibe', 'clockIt', 'fr', 'nah']);
+const KEYWORDS = new Set(['vibe', 'clockIt', 'fr', 'nah', 'nocap', 'cap', 'and', 'or', 'not']);
 const TWO_CHAR_OPS = ['==', '!=', '<=', '>='];
 
 function lexer(input){
@@ -20,6 +20,7 @@ function lexer(input){
             continue;
         }
 
+        // words
         if(/[a-zA-Z_]/.test(char)){
             let word = '';
             while(cursor < input.length && /[a-zA-Z0-9_]/.test(input[cursor])){
@@ -62,7 +63,7 @@ function lexer(input){
             continue;
         }
 
-        // two-character operators (==, !=, <=, >=)
+        // two-character operators
         const two = input.slice(cursor, cursor + 2);
         if(TWO_CHAR_OPS.includes(two)){
             tokens.push({ type : 'operator', value : two, line });
@@ -84,7 +85,7 @@ function lexer(input){
             continue;
         }
 
-        throw new Error(`Line ${line}: nah dawg !! you putting in some unexpected character '${char}'`);
+        throw new Error(`Line ${line}: wasn't expecting character '${char}' gng`);
     }
 
     tokens.push({ type : 'eof', value : null, line });
