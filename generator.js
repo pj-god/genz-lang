@@ -32,8 +32,17 @@ function codeGen(node){
             return `(${codeGen(node.left)} ${op} ${codeGen(node.right)})`;
         }
 
-        case 'Unary':
-            return `(${node.operator}${codeGen(node.operand)})`;
+        case 'Logical': {
+            const op = node.operator === 'and' ? '&&' : '||';
+            return `(${codeGen(node.left)} ${op} ${codeGen(node.right)})`;
+        }
+
+        case 'Unary': {
+            const op = node.operator === 'not' ? '!' : node.operator;
+            return `(${op}${codeGen(node.operand)})`;
+        }
+
+        case 'Boolean':    return String(node.value);
 
         case 'Number':     return String(node.value);
         case 'String':     return JSON.stringify(node.value);
