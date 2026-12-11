@@ -99,6 +99,33 @@ function parser(tokens){
     // ---------- expressions----------
 
     function parseExpression(){
+        return parseOr();
+    }
+
+    function parseOr(){
+        let left = parseAnd();
+        while(check('keyword', 'or')){
+            next();
+            const right = parseAnd();
+            left = { type : 'Logical', operator : 'or', left, right };
+        }
+        return left;
+    }
+
+    function parseAnd(){
+        let left = parseNot();
+        while(check('keyword', 'and')){
+            next();
+            const right = parseNot();
+            left = { type : 'Logical', operator : 'and', left, right };
+        }
+        return left;
+    }
+
+    function parseNot(){
+        if(match('keyword', 'not')){
+            return { type : 'Unary', operator : 'not', operand : parseNot() };
+        }
         return parseComparison();
     }
 
@@ -167,7 +194,7 @@ function parser(tokens){
 
         throw new Error(`Line ${token.line}: expected a value but found '${token.value ?? 'end of file'}'`);
     }
-
+    
     // ---------- program ----------
 
     const ast = { type : 'Program', body : [] };
