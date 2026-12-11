@@ -29,6 +29,9 @@ function parser(tokens){
             if(token.value === 'vibe') return parseDeclaration();
             if(token.value === 'clockIt') return parsePrint();
             if(token.value === 'fr') return parseIf();
+            if(token.value === 'nah'){
+                throw new Error(`Line ${token.line}: 'nah' has no matching 'fr' before it`);
+            }
             throw new Error(`Line ${token.line}: '${token.value}' can't start a statement (is there an 'fr' before this 'nah'?)`);
         }
 
@@ -151,6 +154,10 @@ function parser(tokens){
         if(token.type === 'identifier'){
             next();
             return { type : 'Identifier', name : token.value };
+        }
+        if(token.type === 'keyword' && (token.value === 'nocap' || token.value === 'cap')){
+            next();
+            return { type : 'Boolean', value : token.value === 'nocap' };
         }
         if(match('punctuation', '(')){
             const expr = parseExpression();
